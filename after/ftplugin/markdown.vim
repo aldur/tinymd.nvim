@@ -23,9 +23,9 @@ setlocal formatoptions+=rtln formatoptions-=o formatoptions-=c formatoptions-=q
 " - ^\s*\d+\.\s\+ matches a digit followed by a literal period and white space
 "   and preceded by white space.
 " - ^\s[-*+]\s+ matches the list markers followed or preceded by white space.
-" - ^\[^\ze[^\]]+]: ?
+" Match four prefix characters to indent footnote continuation lines by four spaces.
 " - ^\s*>+\s+ ? matches a > followed or preceded by white space.
-setlocal formatlistpat=^\\s*\\d\\+\\.\\s\\+\\\|^\\s*[-*+]\\s\\+\\\|^\\[^\\ze[^\\]]\\+\\]:\\\|^\\s*>\\s\\+
+setlocal formatlistpat=^\\s*\\d\\+\\.\\s\\+\\\|^\\s*[-*+]\\s\\+\\\|^\\%(\\[\\^[^\\]]\\+\\]:\\)\\@=.\\{4}\\\|^\\s*>\\s\\+
 
 if mapcheck('+', 'n') ==# ''
     nnoremap <silent><buffer> + <cmd>call tinymd#increase_header_level()<CR>
